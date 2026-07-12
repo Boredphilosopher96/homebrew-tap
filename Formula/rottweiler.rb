@@ -7,12 +7,14 @@ class Rottweiler < Formula
   homepage "https://github.com/Boredphilosopher96/Rottweiler"
   license "Apache-2.0"
   head "https://github.com/Boredphilosopher96/Rottweiler.git", branch: "main"
-
   depends_on "bun" => :build
   depends_on "rust" => :build
   on_linux do
     depends_on "binutils" => :build
   end
+  # OpenTUI ships a private renderer with an @rpath install ID and no spare
+  # Mach-O header padding. It is loaded by absolute sibling path at runtime.
+  preserve_rpath
 
   def install
     system "scripts/cargo-release.sh", "build", "--locked", "--release", "-p", "rw-cli"
