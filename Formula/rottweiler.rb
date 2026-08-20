@@ -5,42 +5,38 @@
 class Rottweiler < Formula
   desc "Provider-blind coding-agent harness with an OpenTUI frontend"
   homepage "https://github.com/Boredphilosopher96/Rottweiler"
+  version "0.1.2"
   license "Apache-2.0"
-  head "https://github.com/Boredphilosopher96/Rottweiler.git", branch: "main"
-  depends_on "bun" => :build
-  depends_on "rust" => :build
-  on_linux do
-    depends_on "binutils" => :build
+  on_macos do
+    if Hardware::CPU.arm?
+      url "https://github.com/Boredphilosopher96/Rottweiler/releases/download/v0.1.2/rottweiler-0.1.2-darwin-arm64.tar.gz"
+      sha256 "5be3794dc8ddc9cc849f9f9f6b356b9eff0992a41f34895624ba9e21ade6be85"
+    else
+      odie "Rottweiler does not publish a macOS bundle for this CPU"
+    end
   end
-  # OpenTUI ships a private renderer with an @rpath install ID and no spare
-  # Mach-O header padding. It is loaded by absolute sibling path at runtime.
+
+  on_linux do
+    if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
+      url "https://github.com/Boredphilosopher96/Rottweiler/releases/download/v0.1.2/rottweiler-0.1.2-linux-x86_64.tar.gz"
+      sha256 "b80d8b1bf21a35921c3e67674a339fdd5e29c71eb4a508d0adbf50529478ef84"
+    else
+      odie "Rottweiler does not publish a Linux bundle for this CPU"
+    end
+  end
+  # OpenTUI's private renderer is loaded by absolute sibling path. Preserve its
+  # compact @rpath Mach-O ID instead of making Homebrew expand it in-place.
   preserve_rpath
 
   def install
-    # Keep the public binary's dependency features isolated from the private
-    # Wasmtime helper. Selecting both roots together would unify rw-ext features.
-    system "scripts/cargo-release.sh", "build", "--locked", "--release", "-p", "rw-cli"
-    system "scripts/cargo-release.sh", "build", "--locked", "--release", "-p", "rw-wasm-host"
-    system "bun", "install", "--cwd", "packages/tui", "--frozen-lockfile"
-    if OS.linux?
-      with_env(ROTTWEILER_STRIP_BIN: formula_opt_bin("binutils")/"strip") do
-        system "bun", "run", "--cwd", "packages/tui", "build"
-      end
-    else
-      system "bun", "run", "--cwd", "packages/tui", "build"
-    end
-
-    release_dir = Utils.safe_popen_read("scripts/cargo-release.sh", "artifact-dir").strip
-    libexec.install "#{release_dir}/rw"
-    libexec.install "#{release_dir}/rottweiler-wasm-host"
-    libexec.install "packages/tui/dist/rottweiler-tui"
-    native = OS.mac? ? "libopentui.dylib" : "libopentui.so"
-    libexec.install "packages/tui/dist/#{native}"
+    # The engine, compiled OpenTUI client, and its native renderer are one
+    # application bundle. Only the supervising `rw` entrypoint is public.
+    libexec.install Dir["bin/*"]
     (bin/"rw").write_env_script libexec/"rw", ROTTWEILER_PACKAGE_MANAGER: "homebrew"
   end
 
   test do
-    assert_match(/^rw \d+\.\d+\.\d+/, shell_output("#{bin}/rw --version"))
+    assert_equal "rw #{version}\n", shell_output("#{bin}/rw --version")
     assert_predicate libexec/"rottweiler-tui", :executable?
     assert_predicate libexec/"rottweiler-wasm-host", :executable?
     native = OS.mac? ? "libopentui.dylib" : "libopentui.so"

@@ -1,18 +1,12 @@
 # Rottweiler Homebrew tap
 
-This tap distributes [Rottweiler](https://github.com/Boredphilosopher96/Rottweiler) as one application: the Rust supervisor, compiled OpenTUI client, and native renderer are installed together, while only `rw` is exposed on `PATH`.
-
-Until the first signed stable release:
+Install the signed, prebuilt Apple silicon macOS release:
 
 ```sh
-brew install --HEAD Boredphilosopher96/tap/rottweiler
-rw
+brew install --cask Boredphilosopher96/tap/rottweiler
 ```
 
-Stable releases will install with:
+Upgrade with `brew upgrade --cask rottweiler`.
 
-```sh
-brew install Boredphilosopher96/tap/rottweiler
-```
-
-Use `brew upgrade rottweiler` and `brew uninstall rottweiler` for package-managed installations.
+The `Formula/rottweiler.rb` source-build formula remains available for
+development, but the Cask is the supported installation path.
