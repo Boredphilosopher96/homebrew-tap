@@ -5,12 +5,12 @@
 class Rottweiler < Formula
   desc "Provider-blind coding-agent harness with an OpenTUI frontend"
   homepage "https://github.com/Boredphilosopher96/Rottweiler"
-  version "0.1.2"
+  version "0.1.4"
   license "Apache-2.0"
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/Boredphilosopher96/Rottweiler/releases/download/v0.1.2/rottweiler-0.1.2-darwin-arm64.tar.gz"
-      sha256 "5be3794dc8ddc9cc849f9f9f6b356b9eff0992a41f34895624ba9e21ade6be85"
+      url "https://github.com/Boredphilosopher96/Rottweiler/releases/download/v0.1.4/rottweiler-0.1.4-darwin-arm64.tar.gz"
+      sha256 "d4305156a02e54160dd063d98c3207df2ecd85b98c201495dc1069368bdd6ec1"
     else
       odie "Rottweiler does not publish a macOS bundle for this CPU"
     end
@@ -18,8 +18,8 @@ class Rottweiler < Formula
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/Boredphilosopher96/Rottweiler/releases/download/v0.1.2/rottweiler-0.1.2-linux-x86_64.tar.gz"
-      sha256 "b80d8b1bf21a35921c3e67674a339fdd5e29c71eb4a508d0adbf50529478ef84"
+      url "https://github.com/Boredphilosopher96/Rottweiler/releases/download/v0.1.4/rottweiler-0.1.4-linux-x86_64.tar.gz"
+      sha256 "5dcd98852ca92947596aac9f8cedff4b6e0f6a7f0a96b31247fd4f55e3c55df9"
     else
       odie "Rottweiler does not publish a Linux bundle for this CPU"
     end
