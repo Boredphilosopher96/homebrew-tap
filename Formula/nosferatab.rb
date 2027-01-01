@@ -3,9 +3,9 @@ class Nosferatab < Formula
   desc "Headless browser for agents that build and test web apps"
   homepage "https://github.com/Boredphilosopher96/nosferatab"
   # A Mac's archive. Linux takes its own below.
-  url "https://github.com/Boredphilosopher96/nosferatab/releases/download/v0.1.8/nosferatab-0.1.8-macos-arm64.tar.gz"
-  version "0.1.8"
-  sha256 "36656238909871ddc5ab685fffec530921142da467d6a312e2712f230f59bb7d"
+  url "https://github.com/Boredphilosopher96/nosferatab/releases/download/v0.1.9/nosferatab-0.1.9-macos-arm64.tar.gz"
+  version "0.1.9"
+  sha256 "c195be6ea78df724459ec855818090984e4e674b08d0836904169996ea93b06a"
   # Of our own code and of what it follows. THIRD-PARTY-LICENSES.txt has those of the libraries in it too.
   license all_of: ["MIT", "LGPL-2.0-or-later", "LGPL-2.1-or-later", "BSD-3-Clause"]
 
@@ -16,12 +16,12 @@ class Nosferatab < Formula
 
   on_linux do
     on_intel do
-      url "https://github.com/Boredphilosopher96/nosferatab/releases/download/v0.1.8/nosferatab-0.1.8-linux-x64.tar.gz"
-      sha256 "5fe72e87917dd886a173630b8ccee5c5fccf503b72c47973a0338cf8083d897b"
+      url "https://github.com/Boredphilosopher96/nosferatab/releases/download/v0.1.9/nosferatab-0.1.9-linux-x64.tar.gz"
+      sha256 "35a16a78f9db1978bc6309bffb4221b8a5e51cb03ab495c597602ccae207e24a"
     end
     on_arm do
-      url "https://github.com/Boredphilosopher96/nosferatab/releases/download/v0.1.8/nosferatab-0.1.8-linux-arm64.tar.gz"
-      sha256 "ecfb1e04f6ed0347e66d03ddd18ceeb6b5421e1c8efb98d6063792743b9318da"
+      url "https://github.com/Boredphilosopher96/nosferatab/releases/download/v0.1.9/nosferatab-0.1.9-linux-arm64.tar.gz"
+      sha256 "32bfaac18fbcefc4233d3340206634cf71927b49afcd25ffd065ff28414b8a66"
     end
   end
 
